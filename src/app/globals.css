@@ -64,3 +64,44 @@ animation: portfolio-loader-exit 2.75s ease forwards;
 width: 0;
 animation: portfolio-loader-progress 2.2s ease-out forwards;
 }
+
+@keyframes portfolio-marquee {
+to {
+transform: translateX(-50%);
+}
+}
+
+.portfolio-marquee-track {
+animation: portfolio-marquee 70s linear infinite;
+}
+
+.portfolio-marquee:hover .portfolio-marquee-track {
+animation-play-state: paused;
+}
+
+.marquee-card {
+transition:
+transform 0.3s ease,
+box-shadow 0.3s ease,
+border-color 0.3s ease;
+}
+
+.marquee-card:hover {
+transform: translateY(-10px);
+border-color: #0b2f8a;
+box-shadow:
+0 0 0 1px #0b2f8a,
+0 14px 40px 6px rgba(11, 47, 138, 0.55);
+}
+
+.dark .marquee-card:hover {
+box-shadow:
+0 0 0 1px #0b2f8a,
+0 0 45px 10px rgba(11, 47, 138, 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+.portfolio-marquee-track {
+animation: none;
+}
+}
