@@ -87,7 +87,6 @@ border-color 0.3s ease;
 }
 
 .marquee-card:hover {
-transform: translateY(-10px);
 border-color: #0b2f8a;
 box-shadow:
 0 0 0 1px #0b2f8a,
@@ -98,6 +97,14 @@ box-shadow:
 box-shadow:
 0 0 0 1px #0b2f8a,
 0 0 45px 10px rgba(11, 47, 138, 0.95);
+}
+
+.marquee-electric-border {
+ transition: transform 0.3s ease;
+}
+
+.marquee-electric-border:hover {
+ transform: translateY(-10px);
 }
 
 @media (prefers-reduced-motion: reduce) {
