@@ -104,8 +104,8 @@ const phrases = [
 const contacts = [
   {
     label: "Facebook",
-    text: "facebook.com/yourname",
-    href: "https://facebook.com/yourname",
+    text: "facebook.com/jam.jam.736533",
+    href: "https://www.facebook.com/jam.jam.736533",
     icon: "facebook",
   },
   {
@@ -116,8 +116,8 @@ const contacts = [
   },
   {
     label: "Email",
-    text: "youremail@gmail.com",
-    href: "mailto:youremail@gmail.com",
+    text: "jammarcusondong@gmail.com",
+    href: "mailto:jammarcusondong@gmail.com",
     icon: "email",
   },
   {
