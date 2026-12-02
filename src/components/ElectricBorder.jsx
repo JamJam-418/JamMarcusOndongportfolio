@@ -391,13 +391,13 @@ const ElectricBorder = ({
   speed = 1,
   chaos = 0.5,
   spread = 0.6,
-  thickness = 1.5,
+  thickness = 0.9,
   strands = 3,
-  glow = 0.6,
-  intensity = 0.8,
-  arcs = 1,
-  flicker = 0.5,
-  borderRadius = 24,
+  glow = 0.25,
+  intensity = 0.5,
+  arcs = 0.4,
+  flicker = 0.2,
+  borderRadius = 0,
   offset = 0,
   active = true,
   hoverOnly = false,
@@ -765,7 +765,7 @@ const ElectricBorder = ({
     <div
       ref={containerRef}
       className={`electric-border${className ? ` ${className}` : ''}`}
-      style={{ borderRadius, ...style }}
+      style={{ borderRadius, '--electric-color': glowColor, ...style }}
       onPointerEnter={hoverOnly ? () => setHovered(true) : undefined}
       onPointerLeave={hoverOnly ? () => setHovered(false) : undefined}
     >

@@ -316,13 +316,13 @@ function Navbar() {
           <ElectricBorder
             color="#0b2f8a"
             hoverOnly
-            borderRadius={999}
+            borderRadius={0}
             className="h-10 w-10"
           >
             <button
               onClick={toggleTheme}
               aria-label="Toggle dark mode"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/20 transition hover:border-darkblue dark:border-white/25 dark:hover:border-lightblue"
+              className="flex h-10 w-10 items-center justify-center transition"
             >
               {dark ? "☀" : "☾"}
             </button>
@@ -338,7 +338,7 @@ function Navbar() {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="hidden border border-black px-4 py-2 text-sm font-semibold transition hover:border-darkblue hover:bg-darkblue hover:text-white md:inline-block dark:border-white dark:hover:border-lightblue dark:hover:bg-lightblue dark:hover:text-black"
+              className="hidden px-4 py-2 text-sm font-semibold transition hover:bg-darkblue hover:text-white md:inline-block dark:hover:bg-lightblue dark:hover:text-black"
             >
               View Resume ↗
             </a>
@@ -347,14 +347,14 @@ function Navbar() {
           <ElectricBorder
             color="#0b2f8a"
             hoverOnly
-            borderRadius={6}
+            borderRadius={0}
             className="md:hidden"
           >
             <button
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
               aria-expanded={open}
-              className="rounded-md border border-black/20 px-3 py-1.5 text-sm font-medium md:hidden dark:border-white/25"
+              className="px-3 py-1.5 text-sm font-medium transition md:hidden"
             >
               {open ? "Close" : "Menu"}
             </button>
@@ -444,10 +444,10 @@ function Marquee() {
             key={`${skill.name}-${i}`}
             color="#0b2f8a"
             hoverOnly
-            borderRadius={12}
+            borderRadius={0}
             className="marquee-electric-border mr-6"
           >
-            <div className="marquee-card flex w-56 shrink-0 items-center gap-4 rounded-xl border border-black/10 bg-white/80 px-5 py-4 shadow-md dark:border-white/15 dark:bg-white/5">
+            <div className="marquee-card flex w-56 shrink-0 items-center gap-4 rounded-xl bg-white/80 px-5 py-4 shadow-md dark:bg-white/5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-darkblue/10 text-sm font-black text-darkblue dark:bg-darkblue dark:text-white">
                 {skill.icon}
               </span>
@@ -489,8 +489,8 @@ function About() {
         </div>
 
         <div className="flex justify-center md:justify-end">
-          <ElectricBorder color="#0b2f8a" hoverOnly borderRadius={999}>
-            <div className="relative aspect-square w-64 overflow-hidden rounded-full border-4 border-darkblue bg-black/5 shadow-2xl shadow-darkblue/40 sm:w-80 dark:bg-white/5 dark:shadow-darkblue">
+          <ElectricBorder color="#0b2f8a" hoverOnly borderRadius={0}>
+            <div className="relative aspect-square w-64 overflow-hidden bg-black/5 shadow-2xl shadow-darkblue/40 sm:w-80 dark:bg-white/5 dark:shadow-darkblue">
               <Image
                 src="/jam-marcus-ondong.png"
                 alt="Portrait of Jam Marcus Ondong"
@@ -531,14 +531,14 @@ function Skills() {
             key={filter}
             color="#0b2f8a"
             hoverOnly
-            borderRadius={999}
+            borderRadius={0}
           >
             <button
               onClick={() => setActive(filter)}
-              className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+              className={`px-5 py-2 text-sm font-semibold transition ${
                 active === filter
-                  ? "border-darkblue bg-darkblue text-white"
-                  : "border-darkblue text-darkblue hover:bg-darkblue/10 dark:border-white/40 dark:text-white dark:hover:bg-white/10"
+                  ? "bg-darkblue text-white dark:bg-lightblue"
+                  : "text-darkblue hover:bg-darkblue/10 dark:text-white dark:hover:bg-white/10"
               }`}
             >
               {filter}
@@ -553,9 +553,9 @@ function Skills() {
             key={skill.name}
             color="#0b2f8a"
             hoverOnly
-            borderRadius={16}
+            borderRadius={0}
           >
-            <article className="rounded-2xl border-t-4 border-darkblue bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60">
+            <article className="rounded-2xl bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60">
               <div className="flex items-center gap-4">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-darkblue/10 text-base font-black text-darkblue dark:bg-darkblue dark:text-white">
                   {skill.icon}
@@ -627,14 +627,14 @@ function Work() {
             key={filter}
             color="#0b2f8a"
             hoverOnly
-            borderRadius={999}
+            borderRadius={0}
           >
             <button
               onClick={() => setActive(filter)}
-              className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+              className={`px-5 py-2 text-sm font-semibold transition ${
                 active === filter
-                  ? "border-darkblue bg-darkblue text-white"
-                  : "border-darkblue text-darkblue hover:bg-darkblue/10 dark:border-white/40 dark:text-white dark:hover:bg-white/10"
+                  ? "bg-darkblue text-white dark:bg-lightblue"
+                  : "text-darkblue hover:bg-darkblue/10 dark:text-white dark:hover:bg-white/10"
               }`}
             >
               {filter}
@@ -657,19 +657,19 @@ function Work() {
               spread={0.6}
               strands={3}
               thickness={1.5}
-              borderRadius={24}
+              borderRadius={0}
             >
               <article
-                className="grid overflow-hidden rounded-3xl border-t-4 border-darkblue bg-white/70 shadow-md ring-1 ring-black/10 backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 md:grid-cols-[1.25fr_1fr] dark:bg-white/5 dark:ring-white/15 dark:hover:shadow-darkblue/60"
+                className="grid overflow-hidden rounded-3xl bg-white/70 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 md:grid-cols-[1.25fr_1fr] dark:bg-white/5 dark:hover:shadow-darkblue/60"
               >
               <div className="flex items-center p-6 md:p-10">
                 <ElectricBorder
                   color="#0b2f8a"
                   hoverOnly
-                  borderRadius={12}
+                  borderRadius={0}
                   className="w-full"
                 >
-                  <div className="w-full rounded-xl border border-black/10 bg-white/60 shadow-sm dark:border-white/15 dark:bg-black/40">
+                  <div className="w-full rounded-xl bg-white/60 shadow-sm dark:bg-black/40">
                     <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3 dark:border-white/15">
                       <span className="flex gap-1.5">
                         <span className="h-3 w-3 rounded-full bg-darkblue" />
@@ -728,7 +728,7 @@ function Work() {
                 </ul>
 
                 {project.category && (
-                  <span className="mt-6 w-fit rounded-full bg-black/5 px-4 py-1.5 text-sm dark:bg-white/10">
+                  <span className="mt-6 w-fit border border-black/15 bg-black/5 px-4 py-1.5 text-sm dark:border-white/20 dark:bg-white/10">
                     {project.category}
                   </span>
                 )}
@@ -739,7 +739,7 @@ function Work() {
                       href={project.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-block rounded-full bg-darkblue px-6 py-3 text-sm font-semibold text-white transition hover:bg-black dark:hover:bg-white dark:hover:text-black"
+                      className="inline-block border border-darkblue bg-darkblue px-6 py-3 text-sm font-semibold text-white transition hover:border-black hover:bg-black dark:border-lightblue dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
                     >
                       Open app ↗
                     </a>
@@ -747,10 +747,10 @@ function Work() {
                     <ElectricBorder
                       color="#0b2f8a"
                       hoverOnly
-                      borderRadius={999}
+                      borderRadius={0}
                       className="w-fit"
                     >
-                      <span className="inline-block cursor-not-allowed rounded-full border border-black/20 px-6 py-3 text-sm font-semibold text-black/40 dark:border-white/20 dark:text-white/40">
+                      <span className="inline-block cursor-not-allowed px-6 py-3 text-sm font-semibold text-black/40 dark:text-white/40">
                         Coming soon
                       </span>
                     </ElectricBorder>
@@ -815,13 +815,13 @@ function Contact() {
               key={contact.label}
               color="#0b2f8a"
               hoverOnly
-              borderRadius={16}
+              borderRadius={0}
             >
               <a
                 href={contact.href}
                 target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="flex items-center gap-4 rounded-2xl border-t-4 border-darkblue bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60"
+                className="flex items-center gap-4 rounded-2xl bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60"
               >
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-darkblue text-white">
                   <ContactIcon name={contact.icon} />
@@ -868,10 +868,10 @@ export default function Home() {
               <ElectricBorder
                 color="#0b2f8a"
                 hoverOnly
-                borderRadius={8}
+                borderRadius={0}
                 className="w-full max-w-sm"
               >
-                <div className="relative flex aspect-[4/5] w-full max-w-sm items-end justify-center overflow-hidden border-2 border-darkblue/20 bg-black/5 backdrop-blur-sm dark:border-white/30 dark:bg-white/5">
+                <div className="relative flex aspect-[4/5] w-full max-w-sm items-end justify-center overflow-hidden bg-black/5 backdrop-blur-sm dark:bg-white/5">
                   <Image
                     src="/jam-marcus-ondong.png"
                     alt="Portrait of Jam Marcus Ondong"

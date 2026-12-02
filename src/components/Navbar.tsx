@@ -72,7 +72,7 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle dark mode"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 transition hover:border-blue-600 dark:border-neutral-700"
+            className="flex h-10 w-10 items-center justify-center border border-neutral-300 transition hover:border-blue-600 dark:border-neutral-700"
           >
             {dark ? "☀" : "☾"}
           </button>
@@ -90,7 +90,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
-            className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm font-medium md:hidden dark:border-neutral-700"
+            className="border border-neutral-300 px-3 py-1.5 text-sm font-medium md:hidden dark:border-neutral-700"
           >
             {open ? "Close" : "Menu"}
           </button>
