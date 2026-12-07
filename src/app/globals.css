@@ -38,6 +38,131 @@ overflow-x: hidden;
 border-radius: 0 !important;
 }
 
+.brand-logo-frame {
+box-sizing: border-box;
+border: 1px solid rgba(0, 0, 0, 0.15);
+border-radius: 50% !important;
+background: #ffffff;
+overflow: hidden;
+padding: 2px;
+}
+
+.brand-logo-holder {
+border-radius: 0.75rem !important;
+overflow: hidden;
+}
+
+.brand-mark {
+border-radius: 50% !important;
+}
+
+.water-ripple-layer {
+position: fixed;
+inset: 0;
+z-index: 90;
+overflow: hidden;
+pointer-events: none;
+}
+
+.water-ripple {
+--ripple-size: 64px;
+--ripple-duration: 1100ms;
+--ripple-inset: 10px;
+--ripple-peak-opacity: 1;
+--ring-peak-opacity: 0.96;
+position: absolute;
+width: var(--ripple-size);
+height: var(--ripple-size);
+border: 2px solid rgba(11, 47, 138, 0.9);
+border-radius: 50% !important;
+background: radial-gradient(circle, rgba(11, 47, 138, 0.24), transparent 72%);
+box-shadow: 0 0 30px rgba(11, 47, 138, 0.42), inset 0 0 14px rgba(11, 47, 138, 0.24);
+opacity: 0;
+pointer-events: none;
+will-change: transform, opacity;
+animation: water-ripple var(--ripple-duration) ease-out forwards;
+}
+
+.water-ripple::before {
+content: "";
+position: absolute;
+inset: var(--ripple-inset);
+border: inherit;
+border-radius: inherit !important;
+box-shadow: inherit;
+opacity: 0;
+animation: water-ripple-ring var(--ripple-duration) ease-out 80ms forwards;
+}
+
+.water-ripple--splash {
+--ripple-size: 104px;
+--ripple-duration: 1250ms;
+--ripple-inset: 18px;
+--ripple-peak-opacity: 1;
+--ring-peak-opacity: 0.96;
+border-width: 2px;
+border-color: rgba(11, 47, 138, 1);
+background: radial-gradient(circle, rgba(11, 47, 138, 0.36), transparent 74%);
+box-shadow: 0 0 38px rgba(11, 47, 138, 0.52), inset 0 0 18px rgba(11, 47, 138, 0.3);
+}
+
+.dark .water-ripple {
+border-color: rgba(219, 234, 254, 1);
+background: radial-gradient(circle, rgba(96, 165, 250, 0.28), transparent 72%);
+box-shadow: 0 0 34px rgba(96, 165, 250, 0.44), inset 0 0 15px rgba(96, 165, 250, 0.26);
+}
+
+.dark .water-ripple--splash {
+border-color: rgba(239, 246, 255, 1);
+background: radial-gradient(circle, rgba(96, 165, 250, 0.4), transparent 74%);
+box-shadow: 0 0 44px rgba(96, 165, 250, 0.62), inset 0 0 20px rgba(96, 165, 250, 0.34);
+}
+
+@keyframes water-ripple {
+0% {
+opacity: 0;
+transform: scale(0.35);
+}
+
+18% {
+opacity: var(--ripple-peak-opacity);
+}
+
+55% {
+opacity: 0.72;
+}
+
+100% {
+opacity: 0;
+transform: scale(1.25);
+}
+}
+
+@keyframes water-ripple-ring {
+0% {
+opacity: 0;
+transform: scale(0.3);
+}
+
+24% {
+opacity: var(--ring-peak-opacity);
+}
+
+60% {
+opacity: 0.62;
+}
+
+100% {
+opacity: 0;
+transform: scale(1.35);
+}
+}
+
+.dark .brand-logo-frame {
+border-color: rgba(255, 255, 255, 0.2);
+background: rgba(255, 255, 255, 0.08);
+}
+
 .dark body {
 background: #000000;
 color: #ffffff;
@@ -116,5 +241,11 @@ box-shadow:
 @media (prefers-reduced-motion: reduce) {
 .portfolio-marquee-track {
 animation: none;
+}
+
+.water-ripple,
+.water-ripple::before {
+animation: none !important;
+display: none;
 }
 }

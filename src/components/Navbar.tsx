@@ -50,7 +50,7 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
         <a
           href="#home"
-          className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-black text-sm font-black dark:border-blue-500"
+          className="brand-mark flex h-10 w-10 items-center justify-center rounded-full border-2 border-black text-sm font-black dark:border-blue-500"
         >
           JM
         </a>

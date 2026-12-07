@@ -1,9 +1,10 @@
-
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import ElectricBorder from "../components/ElectricBorder";
+import BrandLogo from "../BrandLogos";
+import type { LogoName } from "../BrandLogos";
 
 const links = [
   { label: "About", href: "#about" },
@@ -19,21 +20,22 @@ const levelNames = ["Beginner", "Intermediate", "Advanced"];
 
 type Skill = {
   name: string;
-  icon: string;
+  logos: LogoName[];
   category: Exclude<Filter, "All">;
   kind: string;
   level: 1 | 2 | 3;
 };
 
+// EDIT HERE: level 1 = Beginner, 2 = Intermediate, 3 = Advanced
 const skills: Skill[] = [
-  { name: "HTML & CSS", icon: "</>", category: "Frontend", kind: "Markup & styling", level: 3 },
-  { name: "JavaScript", icon: "JS", category: "Frontend", kind: "Programming language", level: 2 },
-  { name: "Tailwind CSS", icon: "TW", category: "Frontend", kind: "Framework", level: 2 },
-  { name: "Next.js", icon: "N", category: "Fullstack", kind: "Framework", level: 1 },
-  { name: "Java", icon: "Jv", category: "Backend", kind: "Programming language", level: 2 },
-  { name: "Figma", icon: "Fg", category: "Tools", kind: "Design", level: 3 },
-  { name: "Miro", icon: "Mi", category: "Tools", kind: "Whiteboard", level: 2 },
-  { name: "Git & GitHub", icon: "Git", category: "Tools", kind: "Version control", level: 2 },
+  { name: "HTML & CSS", logos: ["html5", "css3"], category: "Frontend", kind: "Markup & styling", level: 3 },
+  { name: "JavaScript", logos: ["javascript"], category: "Frontend", kind: "Programming language", level: 2 },
+  { name: "Tailwind CSS", logos: ["tailwindcss"], category: "Frontend", kind: "Framework", level: 2 },
+  { name: "Next.js", logos: ["nextjs"], category: "Fullstack", kind: "Framework", level: 1 },
+  { name: "Java", logos: ["java"], category: "Backend", kind: "Programming language", level: 2 },
+  { name: "Figma", logos: ["figma"], category: "Tools", kind: "Design", level: 3 },
+  { name: "Miro", logos: ["miro"], category: "Tools", kind: "Whiteboard", level: 2 },
+  { name: "Git & GitHub", logos: ["git", "github"], category: "Tools", kind: "Version control", level: 2 },
 ];
 
 type Project = {
@@ -49,44 +51,26 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: "Project one",
-    description: "A short description of this project goes here.",
-    features: ["Feature one", "Feature two", "Feature three"],
-    category: "",
-    status: "In progress",
-    url: "project-one.app",
-    href: "",
-    image: "",
+    title: "Hiraema",
+    description:
+      "A prototype storefront for a crochet customization company, showcasing handmade products, bundles, and custom ordering.",
+    features: ["Custom crochet products", "Curated bundles", "Product collections"],
+    category: "Frontend",
+    status: "Prototype",
+    url: "hiraema.vercel.app",
+    href: "https://hiraema.vercel.app/",
+    image: "/hiraema-project.png",
   },
   {
-    title: "Project two",
-    description: "A short description of this project goes here.",
-    features: ["Feature one", "Feature two", "Feature three"],
-    category: "",
-    status: "In progress",
-    url: "project-two.app",
-    href: "",
-    image: "",
-  },
-  {
-    title: "Project three",
-    description: "A short description of this project goes here.",
-    features: ["Feature one", "Feature two", "Feature three"],
-    category: "",
-    status: "In progress",
-    url: "project-three.app",
-    href: "",
-    image: "",
-  },
-  {
-    title: "Project four",
-    description: "A short description of this project goes here.",
-    features: ["Feature one", "Feature two", "Feature three"],
-    category: "",
-    status: "In progress",
-    url: "project-four.app",
-    href: "",
-    image: "",
+    title: "A Little Letter for You",
+    description:
+      "A personal interactive letter and date invitation for my girlfriend, with links to confirm by email and view the location in Google Maps.",
+    features: ["Interactive letter", "Email invitation confirmation", "Google Maps location"],
+    category: "Frontend",
+    status: "Live",
+    url: "letterformheyloveko.vercel.app",
+    href: "https://letterformheyloveko.vercel.app/",
+    image: "/letter-project.png",
   },
 ];
 
@@ -101,7 +85,12 @@ const phrases = [
   "Shipping clean interfaces.",
 ];
 
-const contacts = [
+const contacts: {
+  label: string;
+  text: string;
+  href: string;
+  icon: LogoName;
+}[] = [
   {
     label: "Facebook",
     text: "facebook.com/jam.jam.736533",
@@ -110,15 +99,15 @@ const contacts = [
   },
   {
     label: "LinkedIn",
-    text: "linkedin.com/in/yourname",
-    href: "https://linkedin.com/in/yourname",
+    text: "linkedin.com/in/jam-marcus-ondong-6683872b5",
+    href: "https://www.linkedin.com/in/jam-marcus-ondong-6683872b5/",
     icon: "linkedin",
   },
   {
     label: "Email",
     text: "jammarcusondong@gmail.com",
     href: "mailto:jammarcusondong@gmail.com",
-    icon: "email",
+    icon: "gmail",
   },
   {
     label: "GitHub",
@@ -128,19 +117,27 @@ const contacts = [
   },
 ];
 
-const iconPaths: Record<string, string> = {
-  facebook:
-    "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
-  linkedin:
-    "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
-  github:
-    "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.305 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
-};
-
 const themeChangeEvent = "theme-change";
 const themeStorageKey = "portfolio-theme";
 const BIG_FOG = 560;
 const CORE_FOG = 240;
+
+// GitHub contribution graph
+const GITHUB_USERNAME = "JamJam-418";
+const CELL = 12; // size of one day square in px
+const GAP = 3; // space between squares in px
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// level 0 (no contributions) to level 4 (most), light mode and dark mode
+const levelClasses = [
+  "bg-black/10 dark:bg-white/10",
+  "bg-darkblue/25 dark:bg-darkblue/60",
+  "bg-darkblue/50 dark:bg-darkblue",
+  "bg-darkblue/75 dark:bg-white/50",
+  "bg-darkblue dark:bg-white",
+];
+
+type ContributionDay = { date: string; count: number; level: number };
 
 function subscribeToTheme(listener: () => void) {
   window.addEventListener(themeChangeEvent, listener);
@@ -153,6 +150,226 @@ function getThemeSnapshot() {
 
 function getServerThemeSnapshot() {
   return true;
+}
+
+function monthOf(day: ContributionDay) {
+  return new Date(`${day.date}T00:00:00Z`).getUTCMonth();
+}
+
+function buildWeeks(days: ContributionDay[]) {
+  const weeks: (ContributionDay | null)[][] = [];
+  let week: (ContributionDay | null)[] = [];
+  const offset = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+
+  for (let i = 0; i < offset; i++) week.push(null);
+
+  for (const day of days) {
+    week.push(day);
+    if (week.length === 7) {
+      weeks.push(week);
+      week = [];
+    }
+  }
+
+  if (week.length) {
+    while (week.length < 7) week.push(null);
+    weeks.push(week);
+  }
+
+  return weeks;
+}
+
+function buildMonthLabels(weeks: (ContributionDay | null)[][]) {
+  const months = weeks.map((week) => {
+    const first = week.find(Boolean);
+    return first ? monthOf(first) : -1;
+  });
+
+  return months.map((month, i) => {
+    if (month === -1) return "";
+    if (i === 0) return months[1] === month ? MONTHS[month] : "";
+    return months[i - 1] !== month ? MONTHS[month] : "";
+  });
+}
+
+function ContributionGraph() {
+  const [days, setDays] = useState<ContributionDay[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const load = async () => {
+      try {
+        const response = await fetch(
+          `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`,
+          { signal: controller.signal }
+        );
+        if (!response.ok) throw new Error("Request failed");
+
+        const data = await response.json();
+        if (!Array.isArray(data.contributions) || data.contributions.length === 0) {
+          throw new Error("No data");
+        }
+
+        setDays(data.contributions);
+        setFailed(false);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    };
+
+    load();
+    const timer = setInterval(load, 10 * 60 * 1000); // refresh every 10 minutes
+
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+    };
+  }, []);
+
+  // on small screens, show the most recent weeks first
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [days]);
+
+  const weeks = days ? buildWeeks(days) : [];
+  const labels = buildMonthLabels(weeks);
+  const total = days ? days.reduce((sum, day) => sum + day.count, 0) : 0;
+
+  return (
+    <ElectricBorder color="#0b2f8a" hoverOnly borderRadius={0}>
+      <div className="bg-white/70 p-4 backdrop-blur-sm sm:p-5 dark:bg-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <p className="font-semibold text-darkblue dark:text-white">
+            {days
+              ? `${total.toLocaleString()} contributions in the last year`
+              : "GitHub contributions"}
+          </p>
+
+          <a
+            href={`https://github.com/${GITHUB_USERNAME}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 underline-offset-4 hover:underline"
+          >
+            <span className="brand-logo-holder flex h-6 w-6 items-center justify-center bg-white">
+              <BrandLogo name="github" className="h-4 w-4" />
+            </span>
+            @{GITHUB_USERNAME} ↗
+          </a>
+        </div>
+
+        <div ref={scrollRef} className="mt-4 overflow-x-auto pb-2">
+          {days ? (
+            <div className="flex w-max gap-2">
+              <div
+                className="grid text-[10px] leading-none text-black/60 dark:text-white/60"
+                style={{
+                  gridTemplateRows: `repeat(7, ${CELL}px)`,
+                  rowGap: GAP,
+                  marginTop: 18,
+                }}
+              >
+                {["", "Mon", "", "Wed", "", "Fri", ""].map((label, i) => (
+                  <span key={i} className="flex items-center">
+                    {label}
+                  </span>
+                ))}
+              </div>
+
+              <div>
+                <div
+                  className="grid h-[10px] text-[10px] leading-none text-black/60 dark:text-white/60"
+                  style={{
+                    gridTemplateColumns: `repeat(${weeks.length}, ${CELL}px)`,
+                    columnGap: GAP,
+                  }}
+                >
+                  {labels.map((label, i) => (
+                    <span key={i} className="whitespace-nowrap">
+                      {label}
+                    </span>
+                  ))}
+                </div>
+
+                <div
+                  className="mt-2 grid grid-flow-col"
+                  style={{
+                    gridTemplateRows: `repeat(7, ${CELL}px)`,
+                    gridAutoColumns: `${CELL}px`,
+                    gap: GAP,
+                  }}
+                >
+                  {weeks.flat().map((day, i) =>
+                    day ? (
+                      <div
+                        key={day.date}
+                        title={`${day.count} contributions on ${day.date}`}
+                        className={levelClasses[day.level] ?? levelClasses[0]}
+                      />
+                    ) : (
+                      <div key={`empty-${i}`} />
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : failed ? (
+            <p className="py-8 text-center text-sm text-black/60 dark:text-white/60">
+              Couldn&apos;t load the contribution graph right now. You can see it
+              on{" "}
+              <a
+                href={`https://github.com/${GITHUB_USERNAME}`}
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                GitHub
+              </a>
+              .
+            </p>
+          ) : (
+            <div className="h-[130px] animate-pulse bg-black/5 dark:bg-white/5" />
+          )}
+        </div>
+
+        <div className="mt-3 flex items-center justify-end gap-2 text-[11px] text-black/60 dark:text-white/60">
+          <span>Less</span>
+          {levelClasses.map((className, i) => (
+            <span key={i} className={`h-3 w-3 ${className}`} />
+          ))}
+          <span>More</span>
+        </div>
+      </div>
+    </ElectricBorder>
+  );
+}
+
+function SkillLogos({
+  logos,
+  size = "md",
+}: {
+  logos: LogoName[];
+  size?: "sm" | "md";
+}) {
+  return (
+    <span
+      className={`brand-logo-holder flex shrink-0 items-center justify-center gap-1.5 border border-black/10 bg-white px-2 dark:border-transparent ${
+        size === "md" ? "h-14 min-w-14" : "h-12 min-w-12"
+      }`}
+    >
+      {logos.map((name) => (
+        <BrandLogo
+          key={name}
+          name={name}
+          className={size === "md" ? "h-8 w-8" : "h-6 w-6"}
+        />
+      ))}
+    </span>
+  );
 }
 
 function FogCursor() {
@@ -222,6 +439,106 @@ function FogCursor() {
       />
     </>
   );
+}
+
+function WaterRippleCursor() {
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const layer = layerRef.current;
+    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let frame = 0;
+    let pendingEvent: PointerEvent | null = null;
+    let lastRippleTime = Number.NEGATIVE_INFINITY;
+    let lastX = 0;
+    let lastY = 0;
+    let hasLastPosition = false;
+    const activeRipples = new Set<HTMLSpanElement>();
+    const cleanupTimers = new Set<number>();
+
+    const addRipple = (x: number, y: number, kind: "trail" | "splash") => {
+      const ripple = document.createElement("span");
+      ripple.className = `water-ripple water-ripple--${kind}`;
+      const offset = kind === "splash" ? 52 : 32;
+      ripple.style.left = `${x - offset}px`;
+      ripple.style.top = `${y - offset}px`;
+      layer.appendChild(ripple);
+      activeRipples.add(ripple);
+
+      let timeoutId: number | null = null;
+      const removeRipple = () => {
+        if (timeoutId !== null) {
+          window.clearTimeout(timeoutId);
+          cleanupTimers.delete(timeoutId);
+          timeoutId = null;
+        }
+        activeRipples.delete(ripple);
+        ripple.remove();
+      };
+
+      ripple.addEventListener("animationend", removeRipple, { once: true });
+      ripple.addEventListener("animationcancel", removeRipple, { once: true });
+      timeoutId = window.setTimeout(
+        removeRipple,
+        kind === "splash" ? 1600 : 1400
+      );
+      cleanupTimers.add(timeoutId);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+
+      pendingEvent = event;
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const pointer = pendingEvent;
+        pendingEvent = null;
+        if (!pointer) return;
+
+        const now = performance.now();
+        const movedEnough =
+          !hasLastPosition || Math.hypot(pointer.clientX - lastX, pointer.clientY - lastY) >= 24;
+        if (now - lastRippleTime < 90 || !movedEnough) return;
+
+        addRipple(pointer.clientX, pointer.clientY, "trail");
+        lastRippleTime = now;
+        lastX = pointer.clientX;
+        lastY = pointer.clientY;
+        hasLastPosition = true;
+      });
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        (event.pointerType !== "mouse" && event.pointerType !== "pen") ||
+        event.button !== 0
+      ) {
+        return;
+      }
+
+      addRipple(event.clientX, event.clientY, "splash");
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      if (frame) window.cancelAnimationFrame(frame);
+      cleanupTimers.forEach((timer) => window.clearTimeout(timer));
+      cleanupTimers.clear();
+      activeRipples.forEach((ripple) => ripple.remove());
+      activeRipples.clear();
+    };
+  }, []);
+
+  return <div ref={layerRef} aria-hidden="true" className="water-ripple-layer" />;
 }
 
 function SharkLogo({ className = "" }: { className?: string }) {
@@ -447,10 +764,8 @@ function Marquee() {
             borderRadius={0}
             className="marquee-electric-border mr-6"
           >
-            <div className="marquee-card flex w-56 shrink-0 items-center gap-4 rounded-xl bg-white/80 px-5 py-4 shadow-md dark:bg-white/5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-darkblue/10 text-sm font-black text-darkblue dark:bg-darkblue dark:text-white">
-                {skill.icon}
-              </span>
+            <div className="marquee-card flex w-56 shrink-0 items-center gap-4 bg-white/80 px-5 py-4 shadow-md dark:bg-white/5">
+              <SkillLogos logos={skill.logos} size="sm" />
               <span className="font-semibold">{skill.name}</span>
             </div>
           </ElectricBorder>
@@ -555,11 +870,9 @@ function Skills() {
             hoverOnly
             borderRadius={0}
           >
-            <article className="rounded-2xl bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60">
+            <article className="bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60">
               <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-darkblue/10 text-base font-black text-darkblue dark:bg-darkblue dark:text-white">
-                  {skill.icon}
-                </div>
+                <SkillLogos logos={skill.logos} />
 
                 <div>
                   <h3 className="text-xl font-bold text-darkblue dark:text-white">
@@ -584,7 +897,7 @@ function Skills() {
                 {[1, 2, 3].map((n) => (
                   <span
                     key={n}
-                    className={`h-1.5 flex-1 rounded-full ${
+                    className={`h-1.5 flex-1 ${
                       n <= skill.level
                         ? "bg-darkblue dark:bg-white"
                         : "bg-black/10 dark:bg-white/15"
@@ -659,136 +972,108 @@ function Work() {
               thickness={1.5}
               borderRadius={0}
             >
-              <article
-                className="grid overflow-hidden rounded-3xl bg-white/70 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 md:grid-cols-[1.25fr_1fr] dark:bg-white/5 dark:hover:shadow-darkblue/60"
-              >
-              <div className="flex items-center p-6 md:p-10">
-                <ElectricBorder
-                  color="#0b2f8a"
-                  hoverOnly
-                  borderRadius={0}
-                  className="w-full"
-                >
-                  <div className="w-full rounded-xl bg-white/60 shadow-sm dark:bg-black/40">
-                    <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3 dark:border-white/15">
-                      <span className="flex gap-1.5">
-                        <span className="h-3 w-3 rounded-full bg-darkblue" />
-                        <span className="h-3 w-3 rounded-full bg-black/40 dark:bg-white/50" />
-                        <span className="h-3 w-3 rounded-full bg-black/20 dark:bg-white/25" />
-                      </span>
+              <article className="grid overflow-hidden bg-white/70 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 md:grid-cols-[1.25fr_1fr] dark:bg-white/5 dark:hover:shadow-darkblue/60">
+                <div className="flex items-center p-6 md:p-10">
+                  <ElectricBorder
+                    color="#0b2f8a"
+                    hoverOnly
+                    borderRadius={0}
+                    className="w-full"
+                  >
+                    <div className="w-full bg-white/60 shadow-sm dark:bg-black/40">
+                      <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3 dark:border-white/15">
+                        <span className="flex gap-1.5">
+                          <span className="h-3 w-3 rounded-full bg-darkblue" />
+                          <span className="h-3 w-3 rounded-full bg-black/40 dark:bg-white/50" />
+                          <span className="h-3 w-3 rounded-full bg-black/20 dark:bg-white/25" />
+                        </span>
 
-                      <span className="rounded-md bg-black/5 px-3 py-1 text-xs text-black/60 dark:bg-white/10 dark:text-white/60">
-                        {project.url}
-                      </span>
+                        <span className="rounded-md bg-black/5 px-3 py-1 text-xs text-black/60 dark:bg-white/10 dark:text-white/60">
+                          {project.url}
+                        </span>
                       </div>
 
-                    <div
-                      className="aspect-[16/10] bg-black/5 bg-cover bg-top dark:bg-white/5"
-                      style={
-                        project.image
-                          ? { backgroundImage: `url(${project.image})` }
-                          : undefined
-                      }
-                    >
-                      {!project.image && (
-                        <div className="flex h-full items-center justify-center text-sm font-medium text-black/40 dark:text-white/40">
-                          Screenshot here
-                        </div>
-                      )}
+                      <div
+                        className="aspect-[16/10] bg-black/5 bg-cover bg-top dark:bg-white/5"
+                        style={
+                          project.image
+                            ? { backgroundImage: `url(${project.image})` }
+                            : undefined
+                        }
+                      >
+                        {!project.image && (
+                          <div className="flex h-full items-center justify-center text-sm font-medium text-black/40 dark:text-white/40">
+                            Screenshot here
+                          </div>
+                        )}
+                      </div>
                     </div>
+                  </ElectricBorder>
+                </div>
+
+                <div className="flex flex-col border-black/10 p-6 md:border-l md:p-10 dark:border-white/15">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-sm text-black/50 dark:text-white/50">
+                      {number}
+                    </span>
+                    <span className="bg-darkblue/10 px-3 py-1 text-xs font-semibold text-darkblue dark:bg-darkblue dark:text-white">
+                      {project.status}
+                    </span>
                   </div>
-                </ElectricBorder>
-              </div>
 
-              <div className="flex flex-col border-black/10 p-6 md:border-l md:p-10 dark:border-white/15">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-sm text-black/50 dark:text-white/50">
-                    {number}
-                  </span>
-                  <span className="rounded-md bg-darkblue/10 px-3 py-1 text-xs font-semibold text-darkblue dark:bg-darkblue dark:text-white">
-                    {project.status}
-                  </span>
-                </div>
+                  <h3 className="mt-5 text-3xl font-bold text-darkblue dark:text-white">
+                    {project.title}
+                  </h3>
 
-                <h3 className="mt-5 text-3xl font-bold text-darkblue dark:text-white">
-                  {project.title}
-                </h3>
+                  <p className="mt-3 text-black/65 dark:text-white/70">
+                    {project.description}
+                  </p>
 
-                <p className="mt-3 text-black/65 dark:text-white/70">
-                  {project.description}
-                </p>
+                  <ul className="mt-5 space-y-2 text-black/65 dark:text-white/70">
+                    {project.features.map((feature, i) => (
+                      <li key={i} className="flex items-center gap-3">
+                        <span className="h-1.5 w-1.5 shrink-0 bg-darkblue dark:bg-white" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
 
-                <ul className="mt-5 space-y-2 text-black/65 dark:text-white/70">
-                  {project.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-3">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-darkblue dark:bg-white" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                {project.category && (
-                  <span className="mt-6 w-fit border border-black/15 bg-black/5 px-4 py-1.5 text-sm dark:border-white/20 dark:bg-white/10">
-                    {project.category}
-                  </span>
-                )}
-
-                <div className="mt-auto pt-8">
-                  {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block border border-darkblue bg-darkblue px-6 py-3 text-sm font-semibold text-white transition hover:border-black hover:bg-black dark:border-lightblue dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
-                    >
-                      Open app ↗
-                    </a>
-                  ) : (
-                    <ElectricBorder
-                      color="#0b2f8a"
-                      hoverOnly
-                      borderRadius={0}
-                      className="w-fit"
-                    >
-                      <span className="inline-block cursor-not-allowed px-6 py-3 text-sm font-semibold text-black/40 dark:text-white/40">
-                        Coming soon
-                      </span>
-                    </ElectricBorder>
+                  {project.category && (
+                    <span className="mt-6 w-fit border border-black/15 bg-black/5 px-4 py-1.5 text-sm dark:border-white/20 dark:bg-white/10">
+                      {project.category}
+                    </span>
                   )}
+
+                  <div className="mt-auto pt-8">
+                    {project.href ? (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-block border border-darkblue bg-darkblue px-6 py-3 text-sm font-semibold text-white transition hover:border-black hover:bg-black dark:border-lightblue dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
+                      >
+                        Open app ↗
+                      </a>
+                    ) : (
+                      <ElectricBorder
+                        color="#0b2f8a"
+                        hoverOnly
+                        borderRadius={0}
+                        className="w-fit"
+                      >
+                        <span className="inline-block cursor-not-allowed px-6 py-3 text-sm font-semibold text-black/40 dark:text-white/40">
+                          Coming soon
+                        </span>
+                      </ElectricBorder>
+                    )}
+                  </div>
                 </div>
-              </div>
               </article>
             </ElectricBorder>
           );
         })}
       </div>
     </section>
-  );
-}
-
-function ContactIcon({ name }: { name: string }) {
-  if (name === "email") {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-7 w-7"
-        aria-hidden
-      >
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 7 9 6 9-6" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7" aria-hidden>
-      <path d={iconPaths[name]} />
-    </svg>
   );
 }
 
@@ -821,10 +1106,10 @@ function Contact() {
                 href={contact.href}
                 target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="flex items-center gap-4 rounded-2xl bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60"
+                className="flex items-center gap-4 bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60"
               >
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-darkblue text-white">
-                  <ContactIcon name={contact.icon} />
+                <span className="brand-logo-holder flex h-14 w-14 shrink-0 items-center justify-center border border-black/10 bg-white dark:border-transparent">
+                  <BrandLogo name={contact.icon} className="h-8 w-8" />
                 </span>
 
                 <span className="min-w-0">
@@ -855,6 +1140,7 @@ export default function Home() {
     <>
       <Loader />
       <FogCursor />
+      <WaterRippleCursor />
 
       <div className="relative z-10 min-h-screen">
         <Navbar />
@@ -862,28 +1148,8 @@ export default function Home() {
         <main>
           <section
             id="home"
-            className="mx-auto grid min-h-[calc(100vh-65px)] max-w-6xl items-center gap-12 px-6 py-12 md:grid-cols-2"
+            className="mx-auto grid min-h-[calc(100vh-65px)] max-w-6xl items-center gap-12 px-6 py-12 md:grid-cols-[1.4fr_1fr]"
           >
-            <div className="flex justify-center md:justify-start">
-              <ElectricBorder
-                color="#0b2f8a"
-                hoverOnly
-                borderRadius={0}
-                className="w-full max-w-sm"
-              >
-                <div className="relative flex aspect-[4/5] w-full max-w-sm items-end justify-center overflow-hidden bg-black/5 backdrop-blur-sm dark:bg-white/5">
-                  <Image
-                    src="/jam-marcus-ondong.png"
-                    alt="Portrait of Jam Marcus Ondong"
-                    fill
-                    sizes="(max-width: 640px) 100vw, 384px"
-                    className="object-contain object-bottom"
-                    preload
-                  />
-                </div>
-              </ElectricBorder>
-            </div>
-
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.25em]">
                 BSIT Student &middot; Designer &amp; Developer
@@ -907,12 +1173,19 @@ export default function Home() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#work"
-                  className="inline-flex h-14 items-center bg-darkblue px-6 text-sm font-semibold text-white transition hover:bg-black dark:bg-lightblue dark:text-white dark:hover:bg-white dark:hover:text-black"
+                <ElectricBorder
+                  color="#0b2f8a"
+                  hoverOnly
+                  borderRadius={0}
+                  className="inline-flex"
                 >
-                  View my best work &darr;
-                </a>
+                  <a
+                    href="#work"
+                    className="inline-flex h-14 items-center bg-darkblue px-6 text-sm font-semibold text-white transition hover:bg-black dark:bg-lightblue dark:text-white dark:hover:bg-white dark:hover:text-black"
+                  >
+                    View my best work &darr;
+                  </a>
+                </ElectricBorder>
 
                 <ElectricBorder
                   color="#0b2f8a"
@@ -935,21 +1208,54 @@ export default function Home() {
                   href="https://github.com/JamJam-418"
                   target="_blank"
                   rel="noreferrer"
-                  className="transition hover:text-darkblue dark:hover:text-lightblue"
+                  className="flex items-center gap-2 underline-offset-4 hover:underline"
                 >
+                  <span className="brand-logo-holder flex h-6 w-6 items-center justify-center bg-white">
+                    <BrandLogo name="github" className="h-4 w-4" />
+                  </span>
                   GitHub ↗
                 </a>
 
                 <a
-                  href="https://linkedin.com/in/yourname"
+                  href="https://www.linkedin.com/in/jam-marcus-ondong-6683872b5/"
                   target="_blank"
                   rel="noreferrer"
-                  className="transition hover:text-darkblue dark:hover:text-lightblue"
+                  className="flex items-center gap-2 underline-offset-4 hover:underline"
                 >
+                  <span className="brand-logo-holder flex h-6 w-6 items-center justify-center bg-white">
+                    <BrandLogo name="linkedin" className="h-4 w-4" />
+                  </span>
                   LinkedIn ↗
                 </a>
               </div>
             </div>
+
+            <div className="flex justify-center md:justify-end">
+              <ElectricBorder
+                color="#0b2f8a"
+                hoverOnly
+                borderRadius={0}
+                className="w-64 sm:w-80"
+              >
+                <div className="relative aspect-square w-64 overflow-hidden bg-black/5 shadow-2xl shadow-darkblue/40 backdrop-blur-sm sm:w-80 dark:bg-white/5 dark:shadow-darkblue">
+                  <Image
+                    src="/jam-marcus-ondong.png"
+                    alt="Portrait of Jam Marcus Ondong"
+                    fill
+                    sizes="(max-width: 640px) 256px, 320px"
+                    className="object-contain object-bottom"
+                    preload
+                  />
+                </div>
+              </ElectricBorder>
+            </div>
+          </section>
+
+          <section
+            aria-label="GitHub contributions"
+            className="mx-auto max-w-6xl px-6 pt-6"
+          >
+            <ContributionGraph />
           </section>
 
           <About />
@@ -957,6 +1263,23 @@ export default function Home() {
           <Work />
           <Contact />
         </main>
+
+        <ElectricBorder
+          color="#0b2f8a"
+          hoverOnly
+          borderRadius={0}
+          className="h-10 w-10"
+          style={{ position: "fixed", bottom: 24, right: 24, zIndex: 50 }}
+        >
+          <a
+            href="#home"
+            aria-label="Back to top"
+            title="Back to top"
+            className="flex h-10 w-10 items-center justify-center border border-darkblue bg-darkblue text-xl text-white shadow-lg transition hover:-translate-y-1 hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-darkblue dark:border-lightblue dark:bg-lightblue dark:hover:border-white dark:hover:bg-white dark:hover:text-black dark:focus-visible:outline-white"
+          >
+            <span aria-hidden="true">↑</span>
+          </a>
+        </ElectricBorder>
       </div>
     </>
   );
