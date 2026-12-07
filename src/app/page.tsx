@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import ElectricBorder from "../components/ElectricBorder";
+import WaterWakeCursor from "../components/WaterWakeCursor";
 import BrandLogo from "../BrandLogos";
 import type { LogoName } from "../BrandLogos";
 
@@ -439,106 +440,6 @@ function FogCursor() {
       />
     </>
   );
-}
-
-function WaterRippleCursor() {
-  const layerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const layer = layerRef.current;
-    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    let frame = 0;
-    let pendingEvent: PointerEvent | null = null;
-    let lastRippleTime = Number.NEGATIVE_INFINITY;
-    let lastX = 0;
-    let lastY = 0;
-    let hasLastPosition = false;
-    const activeRipples = new Set<HTMLSpanElement>();
-    const cleanupTimers = new Set<number>();
-
-    const addRipple = (x: number, y: number, kind: "trail" | "splash") => {
-      const ripple = document.createElement("span");
-      ripple.className = `water-ripple water-ripple--${kind}`;
-      const offset = kind === "splash" ? 52 : 32;
-      ripple.style.left = `${x - offset}px`;
-      ripple.style.top = `${y - offset}px`;
-      layer.appendChild(ripple);
-      activeRipples.add(ripple);
-
-      let timeoutId: number | null = null;
-      const removeRipple = () => {
-        if (timeoutId !== null) {
-          window.clearTimeout(timeoutId);
-          cleanupTimers.delete(timeoutId);
-          timeoutId = null;
-        }
-        activeRipples.delete(ripple);
-        ripple.remove();
-      };
-
-      ripple.addEventListener("animationend", removeRipple, { once: true });
-      ripple.addEventListener("animationcancel", removeRipple, { once: true });
-      timeoutId = window.setTimeout(
-        removeRipple,
-        kind === "splash" ? 1600 : 1400
-      );
-      cleanupTimers.add(timeoutId);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-
-      pendingEvent = event;
-      if (frame) return;
-
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const pointer = pendingEvent;
-        pendingEvent = null;
-        if (!pointer) return;
-
-        const now = performance.now();
-        const movedEnough =
-          !hasLastPosition || Math.hypot(pointer.clientX - lastX, pointer.clientY - lastY) >= 24;
-        if (now - lastRippleTime < 90 || !movedEnough) return;
-
-        addRipple(pointer.clientX, pointer.clientY, "trail");
-        lastRippleTime = now;
-        lastX = pointer.clientX;
-        lastY = pointer.clientY;
-        hasLastPosition = true;
-      });
-    };
-
-    const onPointerDown = (event: PointerEvent) => {
-      if (
-        (event.pointerType !== "mouse" && event.pointerType !== "pen") ||
-        event.button !== 0
-      ) {
-        return;
-      }
-
-      addRipple(event.clientX, event.clientY, "splash");
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-
-    return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
-      if (frame) window.cancelAnimationFrame(frame);
-      cleanupTimers.forEach((timer) => window.clearTimeout(timer));
-      cleanupTimers.clear();
-      activeRipples.forEach((ripple) => ripple.remove());
-      activeRipples.clear();
-    };
-  }, []);
-
-  return <div ref={layerRef} aria-hidden="true" className="water-ripple-layer" />;
 }
 
 function SharkLogo({ className = "" }: { className?: string }) {
@@ -1140,7 +1041,7 @@ export default function Home() {
     <>
       <Loader />
       <FogCursor />
-      <WaterRippleCursor />
+      <WaterWakeCursor />
 
       <div className="relative z-10 min-h-screen">
         <Navbar />
