@@ -413,7 +413,8 @@ const ElectricBorder = ({
   const wakeRef = useRef(null);
   const [generation, setGeneration] = useState(0);
   const [hovered, setHovered] = useState(false);
-  const powered = active && (!hoverOnly || hovered);
+  const [touching, setTouching] = useState(false);
+  const powered = active && (!hoverOnly || hovered || touching);
 
   const base = parseColor(color);
   const settings = {
@@ -431,6 +432,7 @@ const ElectricBorder = ({
     borderRadius: Math.max(0, borderRadius),
     offset,
     active: powered,
+    touching,
     intro,
     interactive,
     cursorRadius: Math.max(1, cursorRadius),
@@ -446,7 +448,7 @@ const ElectricBorder = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas || window.matchMedia('(pointer: coarse)').matches) return;
+    if (!container || !canvas || (window.matchMedia('(pointer: coarse)').matches && !settingsRef.current.touching)) return;
     if (!settingsRef.current.active) return;
 
     const gl = canvas.getContext('webgl2', {
@@ -471,7 +473,7 @@ const ElectricBorder = ({
     const sparks = [];
     const pulses = [];
     const first = settingsRef.current;
-    let power = first.active && !(first.intro && !reduced && generation === 0) ? 1 : 0;
+    let power = first.active && (first.touching || !(first.intro && !reduced && generation === 0)) ? 1 : 0;
     let reveal = power;
     let wasActive = first.active;
     let ink = first.light ? 1 : 0;
@@ -598,8 +600,13 @@ const ElectricBorder = ({
 
       if (s.active && !wasActive) reveal = 0;
       wasActive = s.active;
-      power += ((s.active ? 1 : 0) - power) * (1 - Math.exp(-dt / (s.active ? 0.28 : 0.4)));
-      if (s.active) reveal = reduced ? 1 : Math.min(1, reveal + dt / 0.9);
+      if (s.touching) {
+        power = 1;
+        reveal = 1;
+      } else {
+        power += ((s.active ? 1 : 0) - power) * (1 - Math.exp(-dt / (s.active ? 0.28 : 0.4)));
+        if (s.active) reveal = reduced ? 1 : Math.min(1, reveal + dt / 0.9);
+      }
       ink += ((s.light ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
 
       const engaged = s.interactive && pointer.near && s.active;
@@ -759,15 +766,29 @@ const ElectricBorder = ({
         gl.deleteProgram(program.program);
       }
     };
-  }, [active, generation, hoverOnly, hovered]);
+  }, [active, generation, hoverOnly, hovered, touching]);
 
   return (
     <div
       ref={containerRef}
       className={`electric-border${className ? ` ${className}` : ''}`}
       style={{ borderRadius, '--electric-color': glowColor, ...style }}
-      onPointerEnter={hoverOnly ? () => setHovered(true) : undefined}
-      onPointerLeave={hoverOnly ? () => setHovered(false) : undefined}
+      onPointerEnter={hoverOnly ? event => {
+        if (event.pointerType !== 'touch') setHovered(true);
+      } : undefined}
+      onPointerLeave={hoverOnly ? event => {
+        if (event.pointerType !== 'touch') setHovered(false);
+        setTouching(false);
+      } : undefined}
+      onPointerDown={hoverOnly ? event => {
+        if (event.pointerType === 'touch') setTouching(true);
+      } : undefined}
+      onPointerUp={hoverOnly ? event => {
+        if (event.pointerType === 'touch') setTouching(false);
+      } : undefined}
+      onPointerCancel={hoverOnly ? event => {
+        if (event.pointerType === 'touch') setTouching(false);
+      } : undefined}
     >
       {children}
       {powered && (
