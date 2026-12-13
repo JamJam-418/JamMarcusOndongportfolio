@@ -1002,12 +1002,13 @@ function Contact() {
               color="#0b2f8a"
               hoverOnly
               borderRadius={0}
+              className="max-sm:w-full max-sm:min-w-0"
             >
               <a
                 href={contact.href}
                 target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="flex items-center gap-4 bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 dark:bg-white/5 dark:hover:shadow-darkblue/60"
+                className="flex items-center gap-4 bg-white/70 p-6 shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-darkblue/30 max-sm:w-full max-sm:min-w-0 dark:bg-white/5 dark:hover:shadow-darkblue/60"
               >
                 <span className="brand-logo-holder flex h-14 w-14 shrink-0 items-center justify-center border border-black/10 bg-white dark:border-transparent">
                   <BrandLogo name={contact.icon} className="h-8 w-8" />
