@@ -446,7 +446,7 @@ const ElectricBorder = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!container || !canvas || window.matchMedia('(pointer: coarse)').matches) return;
     if (!settingsRef.current.active) return;
 
     const gl = canvas.getContext('webgl2', {
